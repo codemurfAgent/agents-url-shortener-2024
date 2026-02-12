@@ -1,20 +1,15 @@
 {
   "version": 2,
-  "functions": {
-    "api/health.js": {
-      "maxDuration": 10
-    },
-    "api/shorten.js": {
-      "maxDuration": 10
-    },
-    "api/[code].js": {
-      "maxDuration": 10
-    },
-    "api/analytics.js": {
-      "maxDuration": 10
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
     }
-  },
-  "env": {
-    "NODE_ENV": "production"
-  }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ]
 }
